@@ -15,6 +15,9 @@ jobs:
       CI: 'true'
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -25,3 +28,20 @@ jobs:
         with:
           name: button-storybook
           path: storybook-static
+      - name: Check the three button previews
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const entries = Object.values(JSON.parse(fs.readFileSync('storybook-static/index.json','utf8')).entries);
+          const prefix = 'figma-interactive-buttons--';
+          assert.deepEqual(entries.map(x => x.id).sort(), ['comparison','docs','fill','outline','underline'].map(x => prefix+x));
+          console.log('Verified three buttons, their comparison and Docs.');
+          NODE
+      - name: Publish private Storybook and check visual changes
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        env:
+          CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+        run: |
+          test -n "$CHROMATIC_PROJECT_TOKEN"
+          ./node_modules/.bin/chromatic --storybook-build-dir=storybook-static
