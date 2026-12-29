@@ -1,6 +1,8 @@
 # Sensereo — button interaction test
 
-Private design-to-code pilot, limited to the three Figma / Interactive buttons:
+[Try the buttons in Storybook](https://main--6b3239cc3668228c1c3d6431.chromatic.com/?path=/story/figma-interactive-buttons--comparison) · [Download the source ZIP](https://github.com/sleepmoon567-ship-it/sensereo-button-storybook-test/archive/refs/heads/main.zip)
+
+Public design-to-code pilot, limited to the three Figma / Interactive buttons:
 - ExploreFill — expand fill
 - OutlineTrace — outline trace
 - SlidingUnderline — sliding underline
@@ -18,4 +20,4 @@ Private design-to-code pilot, limited to the three Figma / Interactive buttons:
 
 Components accept a label, state, disabled flag and click callback. No production navigation URLs or business logic are included. The motion geometry has been recreated in CSS; developer approval is required before production use, and WordPress integration may require a framework-compatible adaptation.
 
-This trial is not a public distribution or production release. No unrelated components, project assets or credentials are included.
+This test is for evaluation only. The bundled Manrope font is covered by the [SIL Open Font License](src/figma-assets/OFL.txt).
